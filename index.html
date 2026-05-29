@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מחשבון הטיפים של שלומי</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f4fbff, #fff8ed);
+      color: #17212b;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      margin-top: 24px;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #52606d;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e5fbf5;
+      color: #008060;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      margin-top: 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .option {
+      border: 2px solid #edf1f5;
+      padding: 16px;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+      font-weight: bold;
+      background: #fafafa;
+    }
+
+    .option:hover,
+    .option.active {
+      border-color: #00a887;
+      background: #e9fff8;
+      transform: translateY(-2px);
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-weight: bold;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid #d8dee5;
+      font-size: 16px;
+      background: white;
+    }
+
+    .emoji-row {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .emoji {
+      font-size: 30px;
+      padding: 12px;
+      border-radius: 16px;
+      cursor: pointer;
+      background: #f4f6f8;
+      border: 2px solid transparent;
+      flex: 1;
+      text-align: center;
+    }
+
+    .emoji.active {
+      background: #fff2d9;
+      border-color: #ffb020;
+    }
+
+    .checkboxes label {
+      background: #f7f9fb;
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-weight: normal;
+    }
+
+    .result {
+      text-align: center;
+      background: linear-gradient(135deg, #00a887, #16c784);
+      color: white;
+      display: none;
+    }
+
+    .amount {
+      font-size: 58px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .funny-message {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      padding: 18px;
+      border-radius: 18px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.2s;
+    }
+
+    .calc-btn {
+      background: #17212b;
+      color: white;
+    }
+
+    .tip-btn {
+      background: #ffb020;
+      color: #17212b;
+      font-size: 24px;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      padding: 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    button:hover,
+    .tip-btn:hover {
+      transform: scale(1.02);
+    }
+
+    .disclaimer {
+      font-size: 13px;
+      color: #6b7280;
+      text-align: center;
+      line-height: 1.6;
+      margin: 30px 0;
+    }
+
+    .value-text {
+      color: #00a887;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      background: red;
+      animation: fall 2.5s linear forwards;
+      z-index: 999;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .amount {
+        font-size: 46px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <section class="hero">
+      <div class="badge">כלי פיננסי לא מפוקח בעליל</div>
+      <h1>💸 מחשבון הטיפים הרשמי של שלומי</h1>
+      <p>
+        קיבלת הדרכה? משימה? קסם עם AI?  
+        הגיע הזמן לחשב כמה טיפ מגיע לשלומי לפי אלגוריתם רגשי, כלכלי ומעט נקמני.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. מה קיבלת משלומי?</h2>
+      <div class="grid" id="serviceOptions">
+        <div class="option active" data-value="15">🎤 הדרכה</div>
+        <div class="option" data-value="20">🧠 סדנה</div>
+        <div class="option" data-value="25">🤖 עזרה ב-AI</div>
+        <div class="option" data-value="20">📚 פיתוח למידה</div>
+        <div class="option" data-value="30">🚨 משימה דחופה</div>
+        <div class="option" data-value="15">📊 מצגת</div>
+        <div class="option" data-value="20">🛠️ פתרון בעיה</div>
+        <div class="option" data-value="10">✨ משהו אחר</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. מדדי סבל, דחיפות והערכה</h2>
+
+      <label>רמת דחיפות: <span id="urgencyValue">3</span></label>
+      <input type="range" min="1" max="5" value="3" id="urgency">
+      <div class="value-text" id="urgencyText">היום, ברור שהיום</div>
+
+      <label>כמה המשימה הייתה משעממת? <span id="boredomValue">3</span></label>
+      <input type="range" min="1" max="5" value="3" id="boredom">
+      <div class="value-text" id="boredomText">פאוורפוינט אינסופי</div>
+
+      <label>עד כמה היית מרוצה?</label>
+      <div class="emoji-row" id="satisfaction">
+        <div class="emoji" data-value="0">😐</div>
+        <div class="emoji" data-value="5">😌</div>
+        <div class="emoji active" data-value="10">😊</div>
+        <div class="emoji" data-value="20">😍</div>
+        <div class="emoji" data-value="50">🤯</div>
+      </div>
+
+      <label>כמה AI חסך לך?</label>
+      <select id="aiSaved">
+        <option value="0">כלום, אבל יפה שניסינו</option>
+        <option value="10">שעה עבודה</option>
+        <option value="25">חצי יום</option>
+        <option value="40">יום עבודה</option>
+        <option value="60">כנראה קידום</option>
+      </select>
+
+      <label>כמה פעמים אמרת "שלומי אתה תותח"?</label>
+      <select id="compliments">
+        <option value="0">0 - וזה חמור</option>
+        <option value="5">1</option>
+        <option value="10">2</option>
+        <option value="15">3</option>
+        <option value="20">4</option>
+        <option value="35">5+ כולל מבט מעריץ</option>
+      </select>
+    </section>
+
+    <section class="card">
+      <h2>3. בונוסים מוצדקים</h2>
+      <div class="checkboxes">
+        <label><input type="checkbox" value="10"> הציל אותי מול המנהל</label>
+        <label><input type="checkbox" value="10"> ענה אחרי שעות העבודה</label>
+        <label><input type="checkbox" value="10"> עשה קסם עם AI</label>
+        <label><input type="checkbox" value="10"> הציל פרויקט אבוד</label>
+        <label><input type="checkbox" value="10"> הכין משהו ברגע האחרון</label>
+        <label><input type="checkbox" value="10"> לא התלונן אפילו פעם אחת</label>
+      </div>
+
+      <button class="calc-btn" onclick="calculateTip()">🧮 חשב לי טיפ</button>
+    </section>
+
+    <section class="card result" id="resultBox">
+      <h2>💰 הטיפ המומלץ</h2>
+      <div class="amount" id="tipAmount">₪0</div>
+      <p class="funny-message" id="funnyMessage"></p>
+
+      <a class="tip-btn" target="_blank"
+         href="https://www.bitpay.co.il/app/me/F28D0C45-697E-B928-606E-3BFC3B92E6450577">
+        💸 מגיע לך טיפ
+      </a>
+    </section>
+
+    <div class="disclaimer">
+      מחשבון זה אינו מפוקח על ידי בנק ישראל, רשות ניירות ערך או מחלקת הכספים.
+      כל קשר בין הסכום שחושב לבין המציאות הוא מקרי בהחלט, אבל עדיין מומלץ לעגל למעלה.
+    </div>
+
+  </div>
+
+  <script>
+    let serviceValue = 15;
+    let satisfactionValue = 10;
+
+    const urgencyTexts = {
+      1: "כשיהיה זמן",
+      2: "השבוע כזה",
+      3: "היום, ברור שהיום",
+      4: "לפני שעה",
+      5: "שלומי אני צריך את זה עכשיו"
+    };
+
+    const boredomTexts = {
+      1: "די נחמד",
+      2: "קצת אפור",
+      3: "פאוורפוינט אינסופי",
+      4: "רציתי לבכות",
+      5: "איבדתי רצון לחיות"
+    };
+
+    const funnyMessages = [
+      "מומחי פיננסים מעריכים שסכום זה הוגן ואף שמרני.",
+      "האלגוריתם ממליץ לעגל כלפי מעלה. הוא יודע דברים.",
+      "מערכת הבקרה זיהתה ניסיון להתחמק. הסכום עודכן בהתאם.",
+      "ועדת הטיפים הארצית אישרה את הסכום פה אחד.",
+      "זה לא טיפ, זו השקעה בהמשך שירות איכותי.",
+      "שלומי לא ביקש, אבל המערכת התעקשה.",
+      "הסכום חושב לפי מאמץ, נשמה, וסבל מצטבר."
+    ];
+
+    document.querySelectorAll(".option").forEach(option => {
+      option.addEventListener("click", () => {
+        document.querySelectorAll(".option").forEach(o => o.classList.remove("active"));
+        option.classList.add("active");
+        serviceValue = Number(option.dataset.value);
+      });
+    });
+
+    document.querySelectorAll(".emoji").forEach(emoji => {
+      emoji.addEventListener("click", () => {
+        document.querySelectorAll(".emoji").forEach(e => e.classList.remove("active"));
+        emoji.classList.add("active");
+        satisfactionValue = Number(emoji.dataset.value);
+      });
+    });
+
+    document.getElementById("urgency").addEventListener("input", function () {
+      document.getElementById("urgencyValue").innerText = this.value;
+      document.getElementById("urgencyText").innerText = urgencyTexts[this.value];
+    });
+
+    document.getElementById("boredom").addEventListener("input", function () {
+      document.getElementById("boredomValue").innerText = this.value;
+      document.getElementById("boredomText").innerText = boredomTexts[this.value];
+    });
+
+    function calculateTip() {
+      const base = 10;
+
+      const urgency = Number(document.getElementById("urgency").value) * 7;
+      const boredom = Number(document.getElementById("boredom").value) * 6;
+      const aiSaved = Number(document.getElementById("aiSaved").value);
+      const compliments = Number(document.getElementById("compliments").value);
+
+      let bonuses = 0;
+      document.querySelectorAll(".checkboxes input:checked").forEach(box => {
+        bonuses += Number(box.value);
+      });
+
+      let total = base + serviceValue + urgency + boredom + satisfactionValue + aiSaved + compliments + bonuses;
+
+      if (total < 25) total = 25;
+
+      document.getElementById("tipAmount").innerText = "₪" + total;
+      document.getElementById("funnyMessage").innerText =
+        funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
+
+      document.getElementById("resultBox").style.display = "block";
+      document.getElementById("resultBox").scrollIntoView({ behavior: "smooth" });
+
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 60; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = randomColor();
+        confetti.style.animationDuration = (Math.random() * 2 + 1.5) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 3000);
+      }
+    }
+
+    function randomColor() {
+      const colors = ["#ffb020", "#00a887", "#ff5c8a", "#4f46e5", "#22c55e"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+</body>
+</html>
